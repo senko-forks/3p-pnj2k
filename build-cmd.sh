@@ -51,20 +51,23 @@ echo "${VERSION}.${build}" > "${stage}/VERSION.txt"
 
 mkdir -p "$stage/lib/release" "$stage/include" "$stage/LICENSES"
 
+cargo_args=(build --release --locked --package pnj2k-capi)
+cargo_args+=(--features parallel)
+
 pushd "$SOURCE_DIR"
     case "$AUTOBUILD_PLATFORM" in
         linux*)
-            cargo build --release --locked --package pnj2k-capi
+            cargo "${cargo_args[@]}"
             cp target/release/libpnj2k_capi.a "$stage/lib/release/"
             cp target/release/libpnj2k_capi.so "$stage/lib/release/"
         ;;
         darwin*)
-            cargo build --release --locked --package pnj2k-capi
+            cargo "${cargo_args[@]}"
             cp target/release/libpnj2k_capi.a "$stage/lib/release/"
             cp target/release/libpnj2k_capi.dylib "$stage/lib/release/"
         ;;
         windows*)
-            cargo build --release --locked --package pnj2k-capi
+            cargo "${cargo_args[@]}"
             cp target/release/pnj2k_capi.lib "$stage/lib/release/"
             cp target/release/pnj2k_capi.dll "$stage/lib/release/"
             cp target/release/pnj2k_capi.dll.lib "$stage/lib/release/"
