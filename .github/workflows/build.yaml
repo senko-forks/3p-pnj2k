@@ -6,7 +6,10 @@ on:
     tags: [v*]
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: secondlife/action-autobuild@v5
   release:
